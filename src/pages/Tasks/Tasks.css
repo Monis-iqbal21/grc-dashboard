@@ -99,7 +99,7 @@
   padding: var(--space-1);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  background: var(--surface-2);
+  background: var(--popover-background);
   box-shadow: var(--shadow-menu);
 }
 .task-export-menu button {
@@ -145,9 +145,9 @@
   align-items: center;
   gap: var(--space-2);
   padding: 0 var(--space-3);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--input-border);
   border-radius: var(--radius-md);
-  background: var(--bg-page);
+  background: var(--input-background);
   color: var(--text-muted);
 }
 .tasks-search:focus-within { border-color: var(--border-active); box-shadow: var(--shadow-focus); }
@@ -164,9 +164,9 @@
 .task-dropdown {
   position: relative;
   min-width: 0;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--input-border);
   border-radius: var(--radius-md);
-  background: var(--bg-page);
+  background: var(--input-background);
   color: var(--text-secondary);
 }
 .task-dropdown.is-open { z-index: var(--z-dropdown); border-color: var(--blue-primary); box-shadow: 0 0 0 var(--space-token-2) var(--glass-control-focus-ring); }
@@ -174,7 +174,7 @@
 .task-dropdown-trigger > svg { flex: none; color: var(--text-muted); transition: transform var(--transition-fast); }
 .task-dropdown.is-open .task-dropdown-trigger > svg { transform: rotate(180deg); }
 .task-dropdown-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.task-dropdown-menu { position: absolute; z-index: var(--z-dropdown); top: calc(100% + var(--space-2)); right: 0; left: 0; display: grid; max-height: min(50vh, 360px); gap: var(--space-1); overflow-y: auto; padding: var(--space-1); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--surface-2); box-shadow: var(--shadow-menu); }
+.task-dropdown-menu { position: absolute; z-index: var(--z-dropdown); top: calc(100% + var(--space-2)); right: 0; left: 0; display: grid; max-height: min(50vh, 360px); gap: var(--space-1); overflow-y: auto; padding: var(--space-1); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--popover-background); box-shadow: var(--shadow-menu); }
 .task-dropdown-option { display: flex; min-width: 0; min-height: var(--space-8); align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-3); border: 1px solid transparent; border-radius: var(--radius-sm); color: var(--text-secondary); font-size: var(--font-size-sm); line-height: var(--line-height-normal); cursor: pointer; transition: background var(--transition-fast), color var(--transition-fast); }
 .task-dropdown-option span { min-width: 0; overflow-wrap: anywhere; }
 .task-dropdown-option:hover,
@@ -212,11 +212,11 @@
 .task-priority--medium { border-color: color-mix(in srgb, var(--blue-soft) 30%, transparent); background: var(--color-info-subtle); color: var(--blue-soft); }
 .task-priority--low { color: var(--text-muted); }
 
-.task-status-select { position: relative; display: inline-flex; max-width: 100%; min-width: 0; min-height: 28px; align-items: center; padding: 0 var(--space-2); border: 1px solid var(--border-subtle); border-radius: var(--radius-pill); background: var(--surface-2); color: var(--text-secondary); }
+.task-status-select { position: relative; display: inline-flex; max-width: 100%; min-width: 0; min-height: 28px; align-items: center; padding: 0 var(--space-2); border: 1px solid var(--input-border); border-radius: var(--radius-pill); background: var(--input-background-raised); color: var(--text-secondary); }
 .task-status-select select { width: 100%; max-width: 100%; min-width: 0; min-height: 26px; appearance: none; padding: 0 var(--space-4) 0 0; border: 0; outline: 0; background: transparent; color: inherit; font: inherit; font-size: var(--font-size-xs); text-overflow: ellipsis; text-transform: capitalize; cursor: pointer; }
 .task-status-select select:focus-visible { outline: 0; }
 .task-status-select svg { position: absolute; right: var(--space-2); pointer-events: none; color: var(--text-muted); }
-.task-status-select option { background: var(--surface-2); color: var(--text-primary); }
+.task-status-select option { background: var(--popover-background); color: var(--text-primary); }
 .task-status-select--sent { color: var(--blue-soft); }
 .task-status-select--responded { color: var(--success); }
 .task-status-select--closed { color: var(--text-muted); }
@@ -260,21 +260,21 @@
 .task-required { color: var(--danger); }
 .task-field input,
 .task-field textarea,
-.task-tags-input-wrap input { width: 100%; min-width: 0; min-height: 40px; padding: var(--space-2) var(--space-3); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-page); color: var(--text-primary); font: inherit; font-size: var(--font-size-sm); }
+.task-tags-input-wrap input { width: 100%; min-width: 0; min-height: 40px; padding: var(--space-2) var(--space-3); border: 1px solid var(--input-border); border-radius: var(--radius-md); background: var(--input-background); color: var(--text-primary); font: inherit; font-size: var(--font-size-sm); }
 .task-field textarea { min-height: 82px; resize: vertical; }
 .task-field input::placeholder,
 .task-field textarea::placeholder,
 .task-tags-input-wrap input::placeholder { color: var(--text-muted); opacity: 1; }
-.task-field input[type="date"] { color-scheme: dark; }
+.task-field input[type="date"] { color-scheme: inherit; }
 .task-field-hint { color: var(--text-muted); font-size: var(--font-size-xs); line-height: var(--line-height-normal); }
-.task-field > .task-dropdown { background: var(--bg-page); }
+.task-field > .task-dropdown { background: var(--input-background); }
 .task-tags-field { display: grid; min-width: 0; gap: var(--space-2); }
 .task-tag-list { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .task-tag-chip { display: inline-flex; min-height: 26px; align-items: center; gap: var(--space-2); padding: 0 var(--space-2); border: 1px solid var(--border-active); border-radius: var(--radius-pill); background: var(--color-info-subtle); color: var(--blue-soft); font-size: var(--font-size-xs); }
 .task-tag-chip button { display: grid; width: 17px; height: 17px; place-items: center; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
 .task-tags-input-wrap { position: relative; }
 .task-tags-input-wrap.is-open { z-index: var(--z-dropdown); }
-.task-tags-options { position: absolute; z-index: var(--z-dropdown); top: calc(100% + var(--space-2)); right: 0; left: 0; display: grid; max-height: 240px; gap: var(--space-1); overflow-y: auto; padding: var(--space-1); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--surface-2); box-shadow: var(--shadow-menu); }
+.task-tags-options { position: absolute; z-index: var(--z-dropdown); top: calc(100% + var(--space-2)); right: 0; left: 0; display: grid; max-height: 240px; gap: var(--space-1); overflow-y: auto; padding: var(--space-1); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--popover-background); box-shadow: var(--shadow-menu); }
 .task-tags-options button { display: flex; min-height: var(--space-8); align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-3); border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary); font: inherit; font-size: var(--font-size-sm); text-align: left; cursor: pointer; }
 .task-tags-options button:hover { border-color: var(--border-subtle); background: color-mix(in srgb, var(--blue-primary) 8%, transparent); color: var(--text-primary); }
 .task-tags-options button svg { flex: none; color: var(--blue-soft); }

@@ -89,7 +89,7 @@
 .roles-button--primary {
   border-color: var(--blue-primary);
   background: var(--blue-primary);
-  color: var(--text-primary);
+  color: var(--on-fill);
 }
 
 .roles-button--primary:hover:not(:disabled) {
@@ -249,9 +249,9 @@
   align-items: center;
   gap: var(--space-2);
   padding: 0 var(--space-3);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--input-border);
   border-radius: var(--radius-md);
-  background: var(--bg-page);
+  background: var(--input-background);
   color: var(--text-muted);
 }
 
@@ -312,9 +312,9 @@
   align-items: center;
   gap: var(--space-2);
   padding: 0 var(--space-3);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--input-border);
   border-radius: var(--radius-md);
-  background: var(--bg-page);
+  background: var(--input-background);
 }
 
 .roles-type-filter > span:first-child {
@@ -346,7 +346,7 @@
 
 .roles-select-wrap select option {
   padding: var(--space-2) var(--space-3);
-  background: var(--surface-2);
+  background: var(--popover-background);
   color: var(--text-primary);
 }
 
@@ -740,10 +740,10 @@
   min-width: 0;
   min-height: 42px;
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--input-border);
   border-radius: var(--radius-md);
   outline: 0;
-  background: var(--bg-page);
+  background: var(--input-background);
   color: var(--text-primary);
   font: inherit;
   font-size: var(--font-size-sm);
@@ -766,9 +766,9 @@
 }
 
 .roles-field--scope .roles-select-wrap {
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--input-border);
   border-radius: var(--radius-md);
-  background: var(--bg-page);
+  background: var(--input-background);
 }
 
 .roles-field--scope .roles-select-wrap select {

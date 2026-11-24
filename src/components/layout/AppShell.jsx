@@ -72,7 +72,7 @@ export default function AppShell() {
       />
       <div className="main-area">
         <Topbar
-          title={current?.label || (location.pathname.startsWith("/procedures") ? "Procedures" : "Dashboard")}
+          title={current?.label || (location.pathname.startsWith("/procedures") ? "Procedures" : location.pathname === "/settings" ? "Settings" : "Dashboard")}
           mode={mode}
           overlayOpen={overlayOpen}
           onMenu={toggleSidebar}

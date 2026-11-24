@@ -119,9 +119,9 @@
   min-width: 0;
   min-height: 40px;
   padding: 0 var(--space-3);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--input-border);
   border-radius: var(--radius-md);
-  background: var(--bg-page);
+  background: var(--input-background);
   color: var(--text-primary);
   font: inherit;
   font-size: var(--font-size-sm);
@@ -142,9 +142,9 @@
 .reports-select {
   position: relative;
   min-width: 0;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--input-border);
   border-radius: var(--radius-md);
-  background: var(--bg-page);
+  background: var(--input-background);
   color: var(--text-secondary);
 }
 
@@ -190,7 +190,7 @@
   padding: var(--space-1);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  background: var(--surface-2);
+  background: var(--popover-background);
   box-shadow: var(--shadow-menu);
 }
 
@@ -278,9 +278,9 @@
   border: 1px solid color-mix(in srgb, var(--report-accent) 19%, var(--border-subtle));
   border-radius: var(--radius-xl);
   background:
-    radial-gradient(ellipse at 92% 0%, color-mix(in srgb, var(--report-accent) 11%, transparent), transparent 48%),
+    radial-gradient(ellipse at 92% 0%, color-mix(in srgb, var(--report-accent) var(--accent-wash), transparent), transparent 48%),
     linear-gradient(145deg, color-mix(in srgb, var(--surface-2) 82%, var(--surface-1)), var(--surface-1) 70%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025), 0 5px 16px rgba(0, 0, 0, 0.08);
+  box-shadow: inset 0 1px 0 rgba(var(--rgb-sheen), 0.025), 0 5px 16px rgba(var(--rgb-shadow), calc(0.08 * var(--shadow-strength)));
   transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
 }
 
@@ -303,7 +303,7 @@
 .report-card--policy { --report-accent: var(--blue-soft); }
 .report-card--asset { --report-accent: var(--blue-secondary); }
 .report-card--vendor { --report-accent: var(--color-risk-cyan); }
-.report-card--procedure { --report-accent: var(--blue-muted); }
+.report-card--procedure { --report-accent: var(--blue-muted-text); }
 .report-card--executive { --report-accent: var(--blue-soft); }
 
 .report-card-topline,
@@ -328,7 +328,7 @@
   border-radius: var(--radius-md);
   background: color-mix(in srgb, var(--report-accent) 11%, var(--surface-1));
   color: color-mix(in srgb, var(--report-accent) 78%, var(--text-primary));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 1px 0 rgba(var(--rgb-sheen), 0.04);
 }
 
 .report-card-category {
@@ -343,7 +343,7 @@
 
 .report-card:hover {
   border-color: color-mix(in srgb, var(--report-accent) 44%, var(--border-subtle));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035), 0 14px 30px rgba(0, 0, 0, 0.22), 0 0 0 1px color-mix(in srgb, var(--report-accent) 8%, transparent);
+  box-shadow: inset 0 1px 0 rgba(var(--rgb-sheen), 0.035), 0 14px 30px rgba(var(--rgb-shadow), calc(0.22 * var(--shadow-strength))), 0 0 0 1px color-mix(in srgb, var(--report-accent) 8%, transparent);
   transform: translateY(-2px);
 }
 

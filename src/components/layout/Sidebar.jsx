@@ -8,6 +8,7 @@ import {
   Settings,
   X,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { navigation } from "../../data/navigation.js";
 import { breakpointQueries } from "../../data/breakpoints.js";
 import SidebarSection from "./SidebarSection.jsx";
@@ -26,6 +27,7 @@ export default function Sidebar({
   onClose,
   onNavigate,
 }) {
+  const navigate = useNavigate();
   const [profileOpen, setProfileOpen] = useState(false);
   const profileZoneRef = useRef(null);
   const profileButtonRef = useRef(null);
@@ -208,7 +210,15 @@ export default function Sidebar({
           inert={!menuVisible}
           onKeyDown={handleMenuKeyDown}
         >
-          <button className="profile-menu-item" type="button" role="menuitem">
+          <button
+            className="profile-menu-item"
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              navigate("/settings");
+              handleNavigate();
+            }}
+          >
             <Settings size={16} aria-hidden="true" />
             <span>Settings</span>
           </button>

@@ -28,7 +28,7 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
   background:
-    radial-gradient(circle at 85% 18%, color-mix(in srgb, var(--blue-primary) 17%, transparent), transparent 30%),
+    radial-gradient(circle at 85% 18%, color-mix(in srgb, var(--tint-primary) 17%, transparent), transparent 30%),
     linear-gradient(115deg, color-mix(in srgb, var(--surface-2) 97%, var(--blue-primary)), var(--surface-1));
   box-shadow: var(--shadow-panel);
 }
@@ -74,13 +74,13 @@
 .teams-remove-button:focus-visible,
 .teams-danger-link:focus-visible,
 .teams-pick-row input:focus-visible { outline: 2px solid var(--blue-soft); outline-offset: 2px; }
-.teams-button--primary { position: relative; z-index: 1; border-color: color-mix(in srgb, var(--blue-primary) 70%, var(--border-subtle)); background: var(--blue-primary); color: var(--text-primary); box-shadow: 0 6px 18px color-mix(in srgb, var(--blue-primary) 20%, transparent); }
-.teams-button--primary:hover:not(:disabled) { border-color: var(--blue-soft); background: color-mix(in srgb, var(--blue-primary) 84%, white); box-shadow: 0 8px 22px color-mix(in srgb, var(--blue-primary) 25%, transparent); transform: translateY(-1px); }
+.teams-button--primary { position: relative; z-index: 1; border-color: color-mix(in srgb, var(--blue-primary) 70%, var(--border-subtle)); background: var(--blue-primary); color: var(--on-fill); box-shadow: 0 6px 18px color-mix(in srgb, var(--blue-primary) 20%, transparent); }
+.teams-button--primary:hover:not(:disabled) { border-color: var(--blue-soft); background: color-mix(in srgb, var(--blue-primary) 84%, var(--tone-lift)); box-shadow: 0 8px 22px color-mix(in srgb, var(--blue-primary) 25%, transparent); transform: translateY(-1px); }
 .teams-button--primary:disabled { border-color: var(--glass-border-soft); background: var(--surface-2); box-shadow: none; color: var(--text-muted); cursor: not-allowed; }
 .teams-button--quiet { background: var(--surface-2); color: var(--text-secondary); }
 .teams-button--quiet:hover { border-color: var(--border-active); background: var(--glass-nav-hover); color: var(--text-primary); }
-.teams-button--danger { border-color: color-mix(in srgb, var(--danger) 45%, var(--border-subtle)); background: var(--danger); color: var(--text-primary); }
-.teams-button--danger:hover { background: color-mix(in srgb, var(--danger) 82%, white); }
+.teams-button--danger { border-color: color-mix(in srgb, var(--danger) 45%, var(--border-subtle)); background: var(--danger); color: var(--on-fill); }
+.teams-button--danger:hover { background: color-mix(in srgb, var(--danger) 82%, var(--tone-lift)); }
 
 .teams-overview {
   display: grid;
@@ -90,7 +90,7 @@
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  background: linear-gradient(105deg, color-mix(in srgb, var(--blue-primary) 6%, var(--surface-1)), var(--surface-1));
+  background: linear-gradient(105deg, color-mix(in srgb, var(--tint-primary) 6%, var(--surface-1)), var(--surface-1));
 }
 .teams-overview > div { display: flex; min-width: 0; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-4); }
 .teams-overview > div + div { border-left: 1px solid var(--glass-border-soft); }
@@ -169,7 +169,7 @@
 .teams-modal-backdrop { position: fixed; z-index: var(--z-modal); inset: 0; display: grid; place-items: center; padding: var(--space-4); background: var(--color-glass-overlay); backdrop-filter: blur(var(--glass-blur-content)); }
 .teams-modal { display: flex; width: min(600px, 100%); max-height: min(88vh, 820px); min-height: 0; flex-direction: column; overflow: hidden; border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); background: var(--surface-1); box-shadow: var(--shadow-overlay); animation: teams-modal-in var(--transition-base) both; }
 @keyframes teams-modal-in { from { opacity: 0; transform: translateY(var(--space-2)) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
-.teams-modal-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-5); border-bottom: 1px solid var(--glass-border-soft); background: linear-gradient(100deg, color-mix(in srgb, var(--blue-primary) 5%, var(--surface-1)), var(--surface-1)); }
+.teams-modal-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-5); border-bottom: 1px solid var(--glass-border-soft); background: linear-gradient(100deg, color-mix(in srgb, var(--tint-primary) 5%, var(--surface-1)), var(--surface-1)); }
 .teams-modal-heading h2 { margin: 0; color: var(--text-primary); font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); }
 .teams-modal-heading p { margin: var(--space-1) 0 0; color: var(--text-muted); font-size: var(--font-size-sm); line-height: var(--line-height-normal); }
 .teams-icon-button { display: grid; width: 32px; height: 32px; flex: none; place-items: center; padding: 0; border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--text-muted); cursor: pointer; }
@@ -180,7 +180,7 @@
 .teams-field b { color: var(--danger); }
 .teams-field input,
 .teams-field textarea,
-.teams-native-select select { width: 100%; min-width: 0; min-height: 42px; padding: 0 var(--space-3); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); outline: 0; background: var(--bg-page); color: var(--text-primary); font: inherit; font-size: var(--font-size-sm); }
+.teams-native-select select { width: 100%; min-width: 0; min-height: 42px; padding: 0 var(--space-3); border: 1px solid var(--input-border); border-radius: var(--radius-md); outline: 0; background: var(--input-background); color: var(--text-primary); font: inherit; font-size: var(--font-size-sm); }
 .teams-field textarea { min-height: 86px; padding: var(--space-3); resize: vertical; }
 .teams-field input::placeholder,
 .teams-field textarea::placeholder { color: var(--text-muted); }
@@ -216,12 +216,12 @@
 .teams-remove-button:hover { border-color: color-mix(in srgb, var(--danger) 25%, transparent); background: color-mix(in srgb, var(--danger) 8%, transparent); color: var(--danger); }
 .teams-detail-footer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-5); border-top: 1px solid var(--glass-border-soft); }
 .teams-danger-link { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2); border: 0; background: transparent; color: var(--danger); font: inherit; font-size: var(--font-size-xs); cursor: pointer; }
-.teams-danger-link:hover { color: color-mix(in srgb, var(--danger) 80%, white); }
+.teams-danger-link:hover { color: color-mix(in srgb, var(--danger) 80%, var(--tone-lift)); }
 .teams-confirm-modal { position: fixed; z-index: calc(var(--z-modal) + 1); top: 50%; left: 50%; width: min(440px, calc(100vw - var(--space-6))); transform: translate(-50%, -50%); }
 .teams-confirm-modal .teams-modal-actions { padding: var(--space-4) var(--space-5); }
 
 .teams-add-content { display: grid; min-height: 0; gap: var(--space-3); padding: var(--space-4) var(--space-5); }
-.teams-add-search { display: flex; min-height: 42px; align-items: center; gap: var(--space-2); padding: 0 var(--space-3); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-page); color: var(--text-muted); font-size: var(--font-size-sm); }
+.teams-add-search { display: flex; min-height: 42px; align-items: center; gap: var(--space-2); padding: 0 var(--space-3); border: 1px solid var(--input-border); border-radius: var(--radius-md); background: var(--input-background); color: var(--text-muted); font-size: var(--font-size-sm); }
 .teams-add-search:focus-within { border-color: var(--blue-primary); box-shadow: 0 0 0 var(--space-token-2) var(--glass-control-focus-ring); }
 .teams-add-search input { width: 100%; min-width: 0; min-height: 40px; border: 0; outline: 0; background: transparent; color: var(--text-primary); font: inherit; }
 .teams-add-search input::placeholder { color: var(--text-muted); }

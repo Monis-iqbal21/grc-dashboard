@@ -43,7 +43,7 @@
   border: 1px solid var(--blue-primary);
   border-radius: var(--radius-sm);
   background: var(--blue-primary);
-  color: var(--text-primary);
+  color: var(--on-fill);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   cursor: pointer;
@@ -114,7 +114,7 @@
 .library-tabs button.is-active > span {
   border-color: var(--blue-primary);
   background: var(--blue-primary);
-  color: var(--text-primary);
+  color: var(--on-fill);
 }
 
 .library-template-catalog { min-width: 0; }
@@ -216,7 +216,7 @@
   padding: var(--space-1);
   border: 1px solid var(--library-border);
   border-radius: var(--radius-md);
-  background: var(--surface-2);
+  background: var(--popover-background);
   box-shadow: var(--shadow-md);
 }
 
@@ -359,7 +359,7 @@
 .library-template-badges .library-template-status:not(.is-in-use) {
   border-color: var(--blue-primary);
   background: var(--blue-primary);
-  color: var(--text-primary);
+  color: var(--on-fill);
 }
 
 .library-template-status.is-in-use {
@@ -783,7 +783,7 @@
 
 .library-form-field textarea { min-height: 84px; resize: vertical; }
 .library-form-field input:disabled { color: var(--text-muted); opacity: 1; }
-.library-form-field select option { background: var(--surface-2); color: var(--text-primary); }
+.library-form-field select option { background: var(--popover-background); color: var(--text-primary); }
 .library-form-field input[aria-invalid="true"],
 .library-form-field select[aria-invalid="true"] { border-color: var(--danger); }
 

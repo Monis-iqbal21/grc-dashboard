@@ -18,8 +18,8 @@
   border: 1px solid var(--glass-border-soft);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(ellipse at 48% 4%, rgba(0, 112, 248, 0.1), transparent 45%),
-    linear-gradient(118deg, rgba(7, 20, 55, 0.82), rgba(4, 17, 51, 0.82) 54%, rgba(7, 20, 55, 0.74));
+    radial-gradient(ellipse at 48% 4%, rgba(var(--rgb-tint), 0.1), transparent 45%),
+    linear-gradient(118deg, rgba(var(--rgb-panel), 0.82), rgba(var(--rgb-panel-deep), 0.82) 54%, rgba(var(--rgb-panel), 0.74));
   box-shadow: var(--shadow-panel);
 }
 
@@ -118,13 +118,13 @@
 }
 
 .ciso-risk-ring__track {
-  stroke: rgba(103, 119, 145, 0.28);
+  stroke: rgba(var(--rgb-muted), 0.28);
 }
 
 .ciso-risk-ring__value {
   stroke: var(--warning);
   stroke-linecap: butt;
-  filter: drop-shadow(0 0 4px rgba(246, 173, 49, 0.28));
+  filter: drop-shadow(0 0 4px rgba(var(--rgb-warning), 0.28));
 }
 
 .ciso-risk-ring__center {
@@ -204,7 +204,7 @@
 .ciso-priority-landscape {
   position: relative;
   border-left: 1px solid var(--glass-border-soft);
-  background: linear-gradient(145deg, rgba(0, 112, 248, 0.075), transparent 60%);
+  background: linear-gradient(145deg, rgba(var(--rgb-tint), 0.075), transparent 60%);
 }
 
 .ciso-priority-landscape__heading {
@@ -344,14 +344,14 @@
 }
 
 .ciso-severity--critical {
-  border-color: rgba(239, 71, 111, 0.35);
-  background: rgba(239, 71, 111, 0.11);
+  border-color: rgba(var(--rgb-danger), 0.35);
+  background: rgba(var(--rgb-danger), 0.11);
   color: var(--danger);
 }
 
 .ciso-severity--high {
-  border-color: rgba(246, 173, 49, 0.34);
-  background: rgba(246, 173, 49, 0.1);
+  border-color: rgba(var(--rgb-warning), 0.34);
+  background: rgba(var(--rgb-warning), 0.1);
   color: var(--warning);
 }
 
@@ -381,7 +381,7 @@
   margin: 9px 0 0 31px;
   overflow: hidden;
   border-radius: var(--radius-pill);
-  background: rgba(103, 119, 145, 0.16);
+  background: rgba(var(--rgb-muted), 0.16);
 }
 
 .ciso-risk-track__bar > span {
@@ -393,13 +393,13 @@
 }
 
 .ciso-risk-track--critical .ciso-risk-track__bar > span {
-  background: linear-gradient(90deg, rgba(239, 71, 111, 0.78), var(--danger));
-  box-shadow: 0 0 12px rgba(239, 71, 111, 0.22);
+  background: linear-gradient(90deg, rgba(var(--rgb-danger), 0.78), var(--danger));
+  box-shadow: 0 0 12px rgba(var(--rgb-danger), 0.22);
 }
 
 .ciso-risk-track--high .ciso-risk-track__bar > span {
-  background: linear-gradient(90deg, rgba(246, 173, 49, 0.76), var(--warning));
-  box-shadow: 0 0 12px rgba(246, 173, 49, 0.17);
+  background: linear-gradient(90deg, rgba(var(--rgb-warning), 0.76), var(--warning));
+  box-shadow: 0 0 12px rgba(var(--rgb-warning), 0.17);
 }
 
 .ciso-risk-track:hover .ciso-risk-track__bar > span { filter: brightness(1.14); }
@@ -427,9 +427,9 @@
   height: 34px;
   flex: none;
   place-items: center;
-  border: 1px solid rgba(0, 112, 248, 0.24);
+  border: 1px solid rgba(var(--rgb-primary), 0.24);
   border-radius: var(--radius-md);
-  background: rgba(0, 112, 248, 0.1);
+  background: rgba(var(--rgb-primary), 0.1);
   color: var(--blue-soft);
 }
 
@@ -441,7 +441,7 @@
   padding: 12px;
   border: 1px solid var(--glass-border-soft);
   border-radius: var(--radius-md);
-  background: rgba(4, 13, 45, 0.38);
+  background: rgba(var(--rgb-page), 0.38);
 }
 
 .ciso-briefing-composer__topline {
@@ -495,7 +495,7 @@
   width: 82%;
   height: 3px;
   border-radius: var(--radius-pill);
-  background: rgba(103, 119, 145, 0.13);
+  background: rgba(var(--rgb-muted), 0.13);
 }
 
 .ciso-briefing-composer__rule i:nth-child(2) { width: 65%; }
@@ -517,7 +517,7 @@
   padding: 8px 10px;
   border: 1px solid var(--glass-border-soft);
   border-radius: var(--radius-sm);
-  background: rgba(7, 20, 55, 0.38);
+  background: rgba(var(--rgb-panel), 0.38);
   color: var(--text-secondary);
   font: inherit;
   font-size: var(--font-size-tiny);
@@ -532,7 +532,7 @@
 
 .ciso-briefing-button:hover {
   border-color: var(--border-active);
-  background: rgba(0, 112, 248, 0.07);
+  background: rgba(var(--rgb-primary), 0.07);
   color: var(--text-primary);
 }
 
@@ -546,20 +546,20 @@
 .ciso-briefing-button--primary {
   min-height: 42px;
   justify-content: flex-start;
-  border-color: rgba(0, 112, 248, 0.5);
-  background: linear-gradient(110deg, var(--blue-primary), #0864dc);
-  color: #fff;
+  border-color: rgba(var(--rgb-primary), 0.5);
+  background: linear-gradient(110deg, var(--blue-primary), var(--action-gradient-end));
+  color: var(--color-white);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
 }
 
-.ciso-briefing-button--primary svg { color: #fff; }
+.ciso-briefing-button--primary svg { color: var(--color-white); }
 .ciso-briefing-button--primary span { flex: 1; }
 
 .ciso-briefing-button--primary:hover {
-  border-color: rgba(51, 140, 255, 0.78);
-  background: linear-gradient(110deg, #147df8, #0b6de9);
-  color: #fff;
+  border-color: rgba(var(--rgb-primary-hover), 0.78);
+  background: linear-gradient(110deg, var(--action-hover-start), var(--action-hover-end));
+  color: var(--color-white);
 }
 
 .ciso-briefing-status {
@@ -573,7 +573,7 @@
   overflow: hidden;
   border: 1px solid var(--glass-border-soft);
   border-radius: var(--radius-lg);
-  background: linear-gradient(112deg, rgba(7, 20, 55, 0.7), rgba(11, 23, 60, 0.53));
+  background: linear-gradient(112deg, rgba(var(--rgb-panel), 0.7), rgba(var(--rgb-panel-raised), 0.53));
 }
 
 .ciso-governance-ribbon__heading {
