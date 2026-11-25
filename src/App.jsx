@@ -11,6 +11,10 @@ import Approvals from './pages/Approvals/Approvals.jsx';
 import OrgChart from './pages/OrgChart/OrgChart.jsx';
 import AccessGovernance from './pages/AccessGovernance/AccessGovernance.jsx';
 import OrgStructure from './pages/OrgStructure/OrgStructure.jsx';
+import RiskRegister from './pages/Risks/RiskRegister.jsx';
+import RiskDetail from './pages/Risks/RiskDetail.jsx';
+import Vulnerabilities from './pages/Vulnerabilities/Vulnerabilities.jsx';
+import VulnDetail from './pages/Vulnerabilities/VulnDetail.jsx';
 import Reports from './pages/Reports/Reports.jsx';
 import AuditTrail from './pages/AuditTrail/AuditTrail.jsx';
 import Teams from './pages/Teams/Teams.jsx';
@@ -29,7 +33,9 @@ function PageRoutes() {
   }, [location.pathname]);
   return <Routes><Route element={<AppShell />}>
     <Route path="/" element={<Navigate to="/dashboard" replace />} />
-    {allNavigationItems.map((item) => <Route key={item.path} path={item.path} element={item.path === '/dashboard' ? <Dashboard /> : item.path === '/ciso' ? <CisoDashboard /> : item.path === '/policies' ? <Policies /> : item.path === '/policy-library' ? <PolicyLibrary /> : item.path === '/tasks' ? <Tasks /> : item.path === '/approvals' ? <Approvals /> : item.path === '/org-hierarchy' ? <OrgChart /> : item.path === '/access-governance' ? <AccessGovernance /> : item.path === '/org-structure' ? <OrgStructure /> : item.path === '/reports' ? <Reports /> : item.path === '/audit-trail' ? <AuditTrail /> : item.path === '/teams' ? <Teams /> : item.path === '/users' ? <Users /> : item.path === '/roles-permissions' ? <RolesPermissions /> : <PlaceholderPage title={item.label} />} />)}
+    {allNavigationItems.map((item) => <Route key={item.path} path={item.path} element={item.path === '/dashboard' ? <Dashboard /> : item.path === '/ciso' ? <CisoDashboard /> : item.path === '/policies' ? <Policies /> : item.path === '/policy-library' ? <PolicyLibrary /> : item.path === '/tasks' ? <Tasks /> : item.path === '/approvals' ? <Approvals /> : item.path === '/org-hierarchy' ? <OrgChart /> : item.path === '/access-governance' ? <AccessGovernance /> : item.path === '/org-structure' ? <OrgStructure /> : item.path === '/risks' ? <RiskRegister /> : item.path === '/vulnerabilities' ? <Vulnerabilities /> : item.path === '/reports' ? <Reports /> : item.path === '/audit-trail' ? <AuditTrail /> : item.path === '/teams' ? <Teams /> : item.path === '/users' ? <Users /> : item.path === '/roles-permissions' ? <RolesPermissions /> : <PlaceholderPage title={item.label} />} />)}
+    <Route path="/risks/:riskId" element={<RiskDetail />} />
+    <Route path="/vulnerabilities/:id" element={<VulnDetail />} />
     <Route path="/settings" element={<Settings />} />
     <Route path="/audit" element={<AuditTrail />} />
     <Route path="/admin/teams" element={<Navigate to="/teams" replace />} />

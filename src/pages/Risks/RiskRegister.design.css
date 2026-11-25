@@ -1,0 +1,115 @@
+/* ==========================================================================
+   Risk Register design pass: posture matrix (the one bold element), calmer
+   search, quick filters, segmented tabs and richer register rows.
+   Loaded after Risks.css; uses the same page tokens.
+   ========================================================================== */
+.rk-page { --rk-over: var(--danger); --rk-within: var(--success); }
+
+/* ---------- Posture ---------- */
+.rk-posture { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-6); align-items: center; padding: var(--space-4) var(--space-5); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: var(--surface-1); }
+.rk-posture-title { margin: 0 0 var(--space-2); color: var(--text-secondary); font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); }
+.rk-matrix-wrap { position: relative; padding: 0 0 18px 18px; }
+.rk-matrix { display: grid; gap: 3px; }
+.rk-matrix-row { display: grid; grid-template-columns: 16px repeat(5, 34px); gap: 3px; }
+.rk-matrix-axis { display: grid; place-items: center; color: var(--rk-faint); font-size: 10px; font-variant-numeric: tabular-nums; }
+.rk-matrix-foot .rk-matrix-axis { height: 14px; }
+.rk-cell { position: relative; display: grid; height: 34px; place-items: center; border-radius: 6px; }
+.rk-cell.is-within { background: color-mix(in srgb, var(--rk-within) calc(6% + var(--heat) * 22%), transparent); }
+.rk-cell.is-over { background: color-mix(in srgb, var(--rk-over) calc(14% + var(--heat) * 34%), transparent); }
+.rk-cell.edge-left { box-shadow: inset 2px 0 0 var(--text-primary); }
+.rk-cell.edge-bottom { box-shadow: inset 0 -2px 0 var(--text-primary); }
+.rk-cell.edge-left.edge-bottom { box-shadow: inset 2px 0 0 var(--text-primary), inset 0 -2px 0 var(--text-primary); }
+.rk-cell button { display: grid; width: 26px; height: 26px; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--surface-1); color: var(--text-primary); font: inherit; font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); box-shadow: 0 0 0 1.5px var(--text-primary); cursor: pointer; transition: transform var(--transition-fast); }
+.rk-cell button:hover { transform: scale(1.1); }
+.rk-cell.is-over button { box-shadow: 0 0 0 1.5px var(--rk-critical); color: var(--rk-critical); }
+.rk-cell.is-active button { background: var(--blue-primary); color: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue-primary) 40%, transparent); }
+.rk-matrix-legend .rk-axis-label { position: absolute; color: var(--rk-faint); font-size: 10px; white-space: nowrap; }
+.rk-axis-x { bottom: 0; left: 34px; }
+.rk-axis-y { top: 60px; left: 0; writing-mode: vertical-rl; transform: rotate(180deg); }
+.rk-posture-summary { display: grid; gap: var(--space-3); min-width: 0; }
+.rk-posture-headline { display: flex; align-items: center; gap: var(--space-3); }
+.rk-posture-headline strong { font-size: 2.25rem; font-weight: var(--font-weight-semibold); line-height: 1; font-variant-numeric: tabular-nums; }
+.rk-posture-headline.is-over strong { color: var(--rk-critical); }
+.rk-posture-headline.is-ok strong { color: var(--rk-low); }
+.rk-posture-headline span { display: grid; gap: 2px; color: var(--text-primary); font-size: var(--font-size-base); font-weight: var(--font-weight-medium); }
+.rk-posture-headline small { color: var(--rk-faint); font-size: var(--font-size-xs); font-weight: var(--font-weight-regular, 400); }
+.rk-posture-stats { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; }
+.rk-posture-stats div { display: flex; align-items: baseline; gap: 6px; padding: 4px 12px; border: 1px solid var(--rk-hair); border-radius: var(--radius-pill); }
+.rk-posture-stats dt { color: var(--text-secondary); font-size: var(--font-size-xs); }
+.rk-posture-stats dd { margin: 0; color: var(--text-primary); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; }
+.rk-posture-note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0; color: var(--rk-faint); font-size: var(--font-size-xs); }
+.rk-key { display: inline-block; width: 12px; height: 12px; margin-left: 8px; border-radius: 3px; }
+.rk-key:first-child { margin-left: 0; }
+.rk-key--over { background: color-mix(in srgb, var(--rk-over) 40%, transparent); }
+.rk-key--within { background: color-mix(in srgb, var(--rk-within) 22%, transparent); }
+.rk-key--line { width: 14px; height: 2px; border-radius: 0; background: var(--text-primary); }
+
+/* ---------- Search: calmer, larger, sentence-case suggestions ---------- */
+.rk-toolbar { gap: var(--space-3); padding: var(--space-4); }
+.rk-search { height: 46px; padding-left: var(--space-4); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--input-background) 70%, var(--surface-2)); }
+.rk-search input { font-size: var(--font-size-base); }
+.rk-search > svg { color: var(--rk-accent); }
+.rk-suggestions { top: calc(100% + 8px); border-radius: var(--radius-lg); }
+.rk-suggestions-heading { text-transform: none; letter-spacing: 0; font-size: var(--font-size-xs); }
+.rk-suggestions li { min-height: 36px; }
+.rk-suggestion--value code { color: var(--rk-low) !important; }
+
+.rk-quick { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.rk-quick-chip { display: inline-flex; min-height: 32px; align-items: center; gap: 8px; padding: 0 6px 0 12px; border: 1px solid var(--rk-control-line); border-radius: var(--radius-pill); background: transparent; color: var(--text-secondary); font: inherit; font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); cursor: pointer; transition: border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast); }
+.rk-quick-chip span { min-width: 22px; padding: 0 7px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--text-muted) 16%, transparent); color: var(--text-primary); font-size: var(--font-size-xs); line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
+.rk-quick-chip:hover { border-color: var(--blue-primary); color: var(--text-primary); }
+.rk-quick-chip.is-active { border-color: var(--blue-primary); background: var(--rk-info-bg); color: var(--text-primary); }
+.rk-quick-chip.is-active span { background: color-mix(in srgb, var(--blue-primary) 92%, #000); color: #fff; }
+
+/* ---------- Tabs as a segmented control ---------- */
+.rk-subbar { padding: var(--space-3) var(--space-4); }
+.rk-tabs { gap: 2px; padding: 3px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: color-mix(in srgb, var(--text-muted) 9%, transparent); }
+.rk-tab { min-height: 34px; padding: 0 var(--space-3); border-radius: 7px; }
+.rk-tab::after { display: none; }
+.rk-tab.is-active { background: var(--surface-1); box-shadow: 0 0 0 1px var(--border-subtle), 0 2px 6px -2px rgba(0, 0, 0, 0.35); }
+.rk-tab-count { min-width: 20px; padding: 0 6px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--text-muted) 16%, transparent); font-size: 11px; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+.rk-tab.is-active .rk-tab-count { background: var(--rk-info-bg); color: var(--rk-accent); }
+.rk-tab:focus-visible { outline-offset: 1px; }
+
+/* ---------- Register rows ---------- */
+.rk-table--register tbody tr :is(td, th) { padding-block: var(--space-4); }
+.rk-risk-head { display: flex; align-items: baseline; gap: var(--space-2); }
+.rk-id-chip { flex: none; padding: 0 6px; border: 1px solid var(--border-subtle); border-radius: 5px; color: var(--text-secondary); font-size: 11px; font-weight: var(--font-weight-semibold); line-height: 18px; font-variant-numeric: tabular-nums; }
+.rk-risk-head .rk-risk-link { display: inline; }
+.rk-risk-meta { display: block; margin-top: 4px; padding-left: 52px; color: var(--rk-faint); font-size: var(--font-size-xs); }
+.rk-meter { display: flex; align-items: center; gap: 8px; }
+.rk-meter + .rk-meter { margin-top: 5px; }
+.rk-meter-label { width: 8px; color: var(--rk-faint); font-size: 11px; font-weight: var(--font-weight-semibold); }
+.rk-meter-steps { --lvl: var(--text-secondary); display: inline-flex; gap: 3px; }
+.rk-meter-steps i { width: 14px; height: 6px; border-radius: 2px; background: color-mix(in srgb, var(--text-muted) 22%, transparent); }
+.rk-meter-steps i.is-on { background: var(--lvl); }
+.rk-meter--3 { --lvl: var(--rk-medium); }
+.rk-meter--4 { --lvl: var(--rk-high); }
+.rk-meter--5 { --lvl: var(--rk-critical); }
+.rk-meter-value { color: var(--text-primary); font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; }
+.rk-scorebar { display: grid; gap: 6px; min-width: 170px; }
+.rk-scorebar-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.rk-over-text { color: var(--rk-critical); font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); }
+.rk-within-text { color: var(--rk-faint); font-size: var(--font-size-xs); }
+.rk-scorebar-track { position: relative; height: 5px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--text-muted) 20%, transparent); }
+.rk-scorebar-fill { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--rk-low); }
+.rk-scorebar-track.is-over .rk-scorebar-fill { background: var(--danger); }
+.rk-scorebar-mark { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--text-primary); }
+
+@container rk-workspace (max-width: 1120px) {
+  .rk-scorebar { min-width: 140px; }
+  .rk-risk-meta { padding-left: 0; }
+  .rk-risk-head { flex-wrap: wrap; }
+}
+@container rk-workspace (max-width: 720px) {
+  .rk-table--register tbody tr :is(td, th) { padding-block: 0; }
+  .rk-scorebar { min-width: 0; width: 100%; }
+}
+@media (max-width: 900px) {
+  .rk-posture { grid-template-columns: 1fr; justify-items: start; }
+}
+@media (max-width: 767px) {
+  .rk-posture { padding: var(--space-4); }
+  .rk-matrix-wrap { width: 100%; }
+  .rk-matrix-row { grid-template-columns: 16px repeat(5, minmax(30px, 1fr)); }
+}

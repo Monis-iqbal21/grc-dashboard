@@ -1068,3 +1068,8 @@
   background: rgba(var(--rgb-danger-hover), 0.06);
   color: var(--danger);
 }
+
+/* Skip link: hidden until focused, then the first thing keyboard users reach. */
+.skip-link { position: fixed; z-index: 1000; top: 8px; left: 8px; padding: 8px 14px; border-radius: 8px; background: var(--blue-primary); color: #fff; font-weight: 600; text-decoration: none; transform: translateY(-150%); transition: transform 120ms ease-out; }
+.skip-link:focus { transform: none; outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.main-content:focus { outline: none; }

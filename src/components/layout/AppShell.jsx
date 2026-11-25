@@ -58,6 +58,7 @@ export default function AppShell() {
     <div
       className={`app-frame mode-${mode}${desktopCollapsed ? " desktop-collapsed" : ""}${overlayOpen ? " overlay-active" : ""}`}
     >
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <Sidebar
         mode={mode}
         collapsed={desktopCollapsed}
@@ -77,7 +78,7 @@ export default function AppShell() {
           overlayOpen={overlayOpen}
           onMenu={toggleSidebar}
         />
-        <main className="main-content">
+        <main className="main-content" id="main-content" tabIndex={-1}>
           <Outlet />
         </main>
       </div>
