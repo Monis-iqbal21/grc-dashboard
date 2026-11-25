@@ -1,4 +1,4 @@
-import { Activity, Archive, BellRing, BookOpen, BriefcaseBusiness, CheckCheck, ClipboardList, FileCheck2, FileClock, Fingerprint, Gauge, KeyRound, LayoutDashboard, ListChecks, Network, Radio, ScrollText, ShieldAlert, ShieldCheck, Siren, Users, Waypoints } from 'lucide-react';
+import { Activity, Archive, BellRing, BookOpen, BriefcaseBusiness, CheckCheck, ClipboardList, FileCheck2, FileClock, Fingerprint, Gauge, KeyRound, LayoutDashboard, ListChecks, Network, Radio, ScrollText, ShieldAlert, ShieldCheck, Siren, Users, Waypoints, Workflow } from 'lucide-react';
 
 export const navigation = [
   { label: 'Executive', items: [
@@ -19,6 +19,7 @@ export const navigation = [
     { label: 'Org Hierarchy', path: '/org-hierarchy', icon: Network },
     { label: 'Roles & Permissions', path: '/roles-permissions', icon: KeyRound },
     { label: 'Access Governance', path: '/access-governance', icon: Fingerprint },
+    { label: 'Org Structure', path: '/org-structure', icon: Workflow },
   ] },
   { label: 'Risk', items: [
     { label: 'Risk Register', path: '/risks', icon: ShieldAlert },

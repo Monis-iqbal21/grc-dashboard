@@ -7,6 +7,10 @@ import Policies from './pages/Policies/Policies.jsx';
 import PolicyLibrary from './pages/PolicyLibrary/PolicyLibrary.jsx';
 import Procedures from './pages/Procedures/Procedures.jsx';
 import Tasks from './pages/Tasks/Tasks.jsx';
+import Approvals from './pages/Approvals/Approvals.jsx';
+import OrgChart from './pages/OrgChart/OrgChart.jsx';
+import AccessGovernance from './pages/AccessGovernance/AccessGovernance.jsx';
+import OrgStructure from './pages/OrgStructure/OrgStructure.jsx';
 import Reports from './pages/Reports/Reports.jsx';
 import AuditTrail from './pages/AuditTrail/AuditTrail.jsx';
 import Teams from './pages/Teams/Teams.jsx';
@@ -25,11 +29,14 @@ function PageRoutes() {
   }, [location.pathname]);
   return <Routes><Route element={<AppShell />}>
     <Route path="/" element={<Navigate to="/dashboard" replace />} />
-    {allNavigationItems.map((item) => <Route key={item.path} path={item.path} element={item.path === '/dashboard' ? <Dashboard /> : item.path === '/ciso' ? <CisoDashboard /> : item.path === '/policies' ? <Policies /> : item.path === '/policy-library' ? <PolicyLibrary /> : item.path === '/tasks' ? <Tasks /> : item.path === '/reports' ? <Reports /> : item.path === '/audit-trail' ? <AuditTrail /> : item.path === '/teams' ? <Teams /> : item.path === '/users' ? <Users /> : item.path === '/roles-permissions' ? <RolesPermissions /> : <PlaceholderPage title={item.label} />} />)}
+    {allNavigationItems.map((item) => <Route key={item.path} path={item.path} element={item.path === '/dashboard' ? <Dashboard /> : item.path === '/ciso' ? <CisoDashboard /> : item.path === '/policies' ? <Policies /> : item.path === '/policy-library' ? <PolicyLibrary /> : item.path === '/tasks' ? <Tasks /> : item.path === '/approvals' ? <Approvals /> : item.path === '/org-hierarchy' ? <OrgChart /> : item.path === '/access-governance' ? <AccessGovernance /> : item.path === '/org-structure' ? <OrgStructure /> : item.path === '/reports' ? <Reports /> : item.path === '/audit-trail' ? <AuditTrail /> : item.path === '/teams' ? <Teams /> : item.path === '/users' ? <Users /> : item.path === '/roles-permissions' ? <RolesPermissions /> : <PlaceholderPage title={item.label} />} />)}
     <Route path="/settings" element={<Settings />} />
     <Route path="/audit" element={<AuditTrail />} />
     <Route path="/admin/teams" element={<Navigate to="/teams" replace />} />
     <Route path="/admin/roles" element={<Navigate to="/roles-permissions" replace />} />
+    <Route path="/admin/org-chart" element={<Navigate to="/org-hierarchy" replace />} />
+    <Route path="/admin/governance" element={<Navigate to="/access-governance" replace />} />
+    <Route path="/admin/structure" element={<Navigate to="/org-structure" replace />} />
     <Route path="/procedures/*" element={<Procedures />} />
     <Route path="*" element={<Navigate to="/dashboard" replace />} />
   </Route></Routes>;
