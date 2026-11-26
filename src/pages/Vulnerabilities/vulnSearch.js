@@ -100,9 +100,9 @@ const assetGetter = (f, key) => {
 };
 const assetWords = (f) => [assetOf(f)?.name ?? f.asset, assetOf(f)?.ref];
 
-function dateMatch(value, word, amount) {
+function dateMatch(value, word, amount, today = todayIso()) {
   if (!value) return false;
-  const v = value.slice(0, 10); const t = todayIso();
+  const v = value.slice(0, 10); const t = today;
   const n = Number.parseInt(amount, 10) || 0;
   const unitDays = String(amount ?? '').endsWith('m') ? n * 30 : n;
   switch (word) {
@@ -135,7 +135,7 @@ function compare(actual, op, expected, kind) {
   return { '>': a > e, '>=': a >= e, '<': a < e, '<=': a <= e }[op];
 }
 
-function createSearch({ fields, get, words, example }) {
+export function createSearch({ fields, get, words, example, today = todayIso }) {
   const fieldMap = Object.fromEntries(fields.map((f) => [f.key, f]));
 
   function compile(query) {
@@ -168,7 +168,7 @@ function createSearch({ fields, get, words, example }) {
         if (field.kind !== 'date') throw new Error(`“${nextWord}” only works on dates, not ${key}.`);
         let amount = null;
         if (['last', 'next', 'expiring'].includes(nextWord)) { amount = peek()?.value; i += 1; }
-        return (f, p) => dateMatch(getV(f, p), nextWord, amount);
+        return (f, p) => dateMatch(getV(f, p), nextWord, amount, today());
       }
       if (nextWord === 'is') {
         const what = word(peek()); i += 1;
@@ -265,7 +265,7 @@ function createSearch({ fields, get, words, example }) {
       const prefix = typingValue ? norm(last.value) : '';
       const from = typingValue ? last.start : query.length;
       const insideIn = tokens.some((t, k) => norm(t.value) === 'in' && tokens[k + 1]?.value === '(') && !tokens.some((t) => t.value === ')');
-      const bare = field.key === 'kev';
+      const bare = field.bare || field.key === 'kev';
       const options = field.values.filter((v) => norm(v).startsWith(prefix)).map((v) => ({ value: v, label: field.label, insert: `${bare ? v : `"${v}"`}${insideIn ? '' : ' '}` }));
       return options.length ? { kind: 'value', heading: 'Which value', from, options } : null;
     }
